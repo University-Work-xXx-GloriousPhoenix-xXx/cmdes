@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="task-7-4" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>task-7-4</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Generator</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="228" index="0" modelId="o_gen" name="Generator" priority="0" width="288" x="0" y="0"/>
+      </toolspecific>
+      <place id="g-ready">
+        <name>
+          <text>Ready</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="50" y="80"/>
+        </graphics>
+      </place>
+      <referencePlace id="g-x1" ref="d1-x">
+        <name>
+          <text>Position 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="220" y="80"/>
+        </graphics>
+      </referencePlace>
+      <place id="g-gen">
+        <name>
+          <text>Generated</text>
+        </name>
+        <graphics>
+          <position x="220" y="160"/>
+        </graphics>
+      </place>
+      <transition id="g-emit">
+        <name>
+          <text>Emit</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.25</timeDelay>
+          <delayMeanValue>0.25</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="130" y="80"/>
+        </graphics>
+      </transition>
+      <arc id="g-a1" source="g-ready" target="g-emit">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="g-a2" source="g-emit" target="g-ready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="g-a3" source="g-emit" target="g-x1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="g-a4" source="g-emit" target="g-gen">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object1">
+      <name>
+        <text>Device 1</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="343" index="1" modelId="o_d1" name="Device 1" priority="0" width="343" x="380" y="0"/>
+      </toolspecific>
+      <place id="d1-x">
+        <name>
+          <text>Position 1</text>
+        </name>
+        <graphics>
+          <position x="430" y="80"/>
+        </graphics>
+      </place>
+      <referencePlace id="d1-next" ref="d2-x">
+        <name>
+          <text>Position 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="655" y="80"/>
+        </graphics>
+      </referencePlace>
+      <place id="d1-f">
+        <name>
+          <text>Available 1</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="440" y="200"/>
+        </graphics>
+      </place>
+      <place id="d1-y">
+        <name>
+          <text>Processed</text>
+        </name>
+        <graphics>
+          <position x="645" y="275"/>
+        </graphics>
+      </place>
+      <transition id="d1-proc">
+        <name>
+          <text>Processing 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="542" y="200"/>
+        </graphics>
+      </transition>
+      <transition id="d1-move">
+        <name>
+          <text>Moving to 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="540" y="80"/>
+        </graphics>
+      </transition>
+      <arc id="d1-a1" source="d1-x" target="d1-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1-a2" source="d1-f" target="d1-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1-a5" source="d1-x" target="d1-move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1-a3" source="d1-proc" target="d1-f">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1-a4" source="d1-proc" target="d1-y">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1-a6" source="d1-move" target="d1-next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object2">
+      <name>
+        <text>Device 2</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="343" index="2" modelId="o_d2" name="Device 2" priority="0" width="366" x="757" y="1"/>
+      </toolspecific>
+      <place id="d2-x">
+        <name>
+          <text>Position 2</text>
+        </name>
+        <graphics>
+          <position x="807" y="81"/>
+        </graphics>
+      </place>
+      <referencePlace id="d2-next" ref="d3-x">
+        <name>
+          <text>Position 3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1055" y="81"/>
+        </graphics>
+      </referencePlace>
+      <place id="d2-f">
+        <name>
+          <text>Available 2</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="817" y="201"/>
+        </graphics>
+      </place>
+      <referencePlace id="d2-y" ref="d1-y">
+        <name>
+          <text>Processed</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1022" y="276"/>
+        </graphics>
+      </referencePlace>
+      <transition id="d2-proc">
+        <name>
+          <text>Processing 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="919" y="201"/>
+        </graphics>
+      </transition>
+      <transition id="d2-move">
+        <name>
+          <text>Moving to 3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="917" y="81"/>
+        </graphics>
+      </transition>
+      <arc id="d2-a1" source="d2-x" target="d2-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2-a2" source="d2-f" target="d2-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2-a5" source="d2-x" target="d2-move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2-a3" source="d2-proc" target="d2-f">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2-a4" source="d2-proc" target="d2-y">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2-a6" source="d2-move" target="d2-next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object3">
+      <name>
+        <text>Device 3</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="324" index="3" modelId="o_d3" name="Device 3" priority="0" width="366" x="760" y="460"/>
+      </toolspecific>
+      <place id="d3-x">
+        <name>
+          <text>Position 3</text>
+        </name>
+        <graphics>
+          <position x="1058" y="700"/>
+        </graphics>
+      </place>
+      <referencePlace id="d3-next" ref="d4-x">
+        <name>
+          <text>Position 4</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="810" y="700"/>
+        </graphics>
+      </referencePlace>
+      <place id="d3-f">
+        <name>
+          <text>Available 3</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="995" y="590"/>
+        </graphics>
+      </place>
+      <referencePlace id="d3-y" ref="d1-y">
+        <name>
+          <text>Processed</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="850" y="530"/>
+        </graphics>
+      </referencePlace>
+      <transition id="d3-proc">
+        <name>
+          <text>Processing 3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="922" y="590"/>
+        </graphics>
+      </transition>
+      <transition id="d3-move">
+        <name>
+          <text>Moving to 4</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="920" y="700"/>
+        </graphics>
+      </transition>
+      <arc id="d3-a1" source="d3-x" target="d3-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3-a2" source="d3-f" target="d3-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3-a5" source="d3-x" target="d3-move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3-a3" source="d3-proc" target="d3-f">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3-a4" source="d3-proc" target="d3-y">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3-a6" source="d3-move" target="d3-next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object4">
+      <name>
+        <text>Device 4</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="322" index="4" modelId="o_d4" name="Device 4" priority="0" width="338" x="380" y="460"/>
+      </toolspecific>
+      <place id="d4-x">
+        <name>
+          <text>Position 4</text>
+        </name>
+        <graphics>
+          <position x="650" y="700"/>
+        </graphics>
+      </place>
+      <referencePlace id="d4-next" ref="d5-x">
+        <name>
+          <text>Position 5</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="430" y="700"/>
+        </graphics>
+      </referencePlace>
+      <place id="d4-f">
+        <name>
+          <text>Available 4</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="640" y="590"/>
+        </graphics>
+      </place>
+      <referencePlace id="d4-y" ref="d1-y">
+        <name>
+          <text>Processed</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="470" y="530"/>
+        </graphics>
+      </referencePlace>
+      <transition id="d4-proc">
+        <name>
+          <text>Processing 4</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="542" y="590"/>
+        </graphics>
+      </transition>
+      <transition id="d4-move">
+        <name>
+          <text>Moving to 5</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="540" y="700"/>
+        </graphics>
+      </transition>
+      <arc id="d4-a1" source="d4-x" target="d4-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4-a2" source="d4-f" target="d4-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4-a5" source="d4-x" target="d4-move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4-a3" source="d4-proc" target="d4-f">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4-a4" source="d4-proc" target="d4-y">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4-a6" source="d4-move" target="d4-next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object5">
+      <name>
+        <text>Device 5</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="317" index="5" modelId="o_d5" name="Device 5" priority="0" width="338" x="0" y="460"/>
+      </toolspecific>
+      <place id="d5-x">
+        <name>
+          <text>Position 5</text>
+        </name>
+        <graphics>
+          <position x="270" y="700"/>
+        </graphics>
+      </place>
+      <referencePlace id="d5-next" ref="d1-x">
+        <name>
+          <text>Position 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="50" y="530"/>
+        </graphics>
+      </referencePlace>
+      <place id="d5-f">
+        <name>
+          <text>Available 5</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="270" y="615"/>
+        </graphics>
+      </place>
+      <referencePlace id="d5-y" ref="d1-y">
+        <name>
+          <text>Processed</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="250" y="530"/>
+        </graphics>
+      </referencePlace>
+      <place id="d5-ret">
+        <name>
+          <text>Returned</text>
+        </name>
+        <graphics>
+          <position x="50" y="700"/>
+        </graphics>
+      </place>
+      <transition id="d5-proc">
+        <name>
+          <text>Processing 5</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="162" y="615"/>
+        </graphics>
+      </transition>
+      <transition id="d5-move">
+        <name>
+          <text>Returning to 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="160" y="700"/>
+        </graphics>
+      </transition>
+      <arc id="d5-a1" source="d5-x" target="d5-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5-a2" source="d5-f" target="d5-proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5-a5" source="d5-x" target="d5-move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5-a3" source="d5-proc" target="d5-f">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5-a4" source="d5-proc" target="d5-y">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5-a6" source="d5-move" target="d5-next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5-a7" source="d5-move" target="d5-ret">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks>
+        <link sourceElement="1" sourceElementId="g-x1" sourceObject="0" targetElement="0" targetElementId="d1-x" targetObject="1" type="placeFusion"/>
+        <link sourceElement="1" sourceElementId="d1-next" sourceObject="1" targetElement="0" targetElementId="d2-x" targetObject="2" type="placeFusion"/>
+        <link sourceElement="1" sourceElementId="d2-next" sourceObject="2" targetElement="0" targetElementId="d3-x" targetObject="3" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d2-y" sourceObject="2" targetElement="3" targetElementId="d1-y" targetObject="1" type="placeFusion"/>
+        <link sourceElement="1" sourceElementId="d3-next" sourceObject="3" targetElement="0" targetElementId="d4-x" targetObject="4" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d3-y" sourceObject="3" targetElement="3" targetElementId="d1-y" targetObject="1" type="placeFusion"/>
+        <link sourceElement="1" sourceElementId="d4-next" sourceObject="4" targetElement="0" targetElementId="d5-x" targetObject="5" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d4-y" sourceObject="4" targetElement="3" targetElementId="d1-y" targetObject="1" type="placeFusion"/>
+        <link sourceElement="1" sourceElementId="d5-next" sourceObject="5" targetElement="0" targetElementId="d1-x" targetObject="1" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d5-y" sourceObject="5" targetElement="3" targetElementId="d1-y" targetObject="1" type="placeFusion"/>
+      </petriObjectLinks>
+    </toolspecific>
+  </net>
+</pnml>
