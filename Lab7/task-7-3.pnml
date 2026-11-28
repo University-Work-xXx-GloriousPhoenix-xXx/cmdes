@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="task-7-3" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>task-7-3</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Stop L</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="339" index="0" modelId="o_stopL" name="Stop L" priority="0" width="387" x="-7" y="346"/>
+      </toolspecific>
+      <place id="L-ready">
+        <name>
+          <text>LReady</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="32" y="511"/>
+        </graphics>
+      </place>
+      <place id="L-total">
+        <name>
+          <text>LTotal</text>
+        </name>
+        <graphics>
+          <position x="101" y="417"/>
+        </graphics>
+      </place>
+      <place id="L-stop">
+        <name>
+          <text>LStop</text>
+        </name>
+        <graphics>
+          <position x="172" y="511"/>
+        </graphics>
+      </place>
+      <place id="L-queue">
+        <name>
+          <text>LQueue</text>
+        </name>
+        <graphics>
+          <position x="312" y="511"/>
+        </graphics>
+      </place>
+      <place id="L-left">
+        <name>
+          <text>LLeft</text>
+        </name>
+        <graphics>
+          <position x="172" y="601"/>
+        </graphics>
+      </place>
+      <transition id="L-emit">
+        <name>
+          <text>LEmit</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.5</timeDelay>
+          <delayMeanValue>0.5</delayMeanValue>
+          <standardDeviation>0.2</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="102" y="511"/>
+        </graphics>
+      </transition>
+      <transition id="L-toq">
+        <name>
+          <text>LToQueue</text>
+        </name>
+        <graphics>
+          <position x="242" y="511"/>
+        </graphics>
+      </transition>
+      <transition id="L-leave">
+        <name>
+          <text>LLeave</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="246" y="601"/>
+        </graphics>
+      </transition>
+      <arc id="L-a1" source="L-ready" target="L-emit">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="L-a5" source="L-stop" target="L-toq">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="L-a7" source="L-stop" target="L-leave">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="L-a9" source="L-queue" target="L-leave">
+        <inscription>
+          <text>30</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="L-a2" source="L-emit" target="L-ready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="L-a3" source="L-emit" target="L-total">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="L-a4" source="L-emit" target="L-stop">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="L-a6" source="L-toq" target="L-queue">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="L-a8" source="L-leave" target="L-left">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object1">
+      <name>
+        <text>Stop R</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="358" index="1" modelId="o_stopR" name="Stop R" priority="0" width="400" x="1141" y="343"/>
+      </toolspecific>
+      <place id="R-ready">
+        <name>
+          <text>RReady</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="1473" y="525"/>
+        </graphics>
+      </place>
+      <place id="R-total">
+        <name>
+          <text>RTotal</text>
+        </name>
+        <graphics>
+          <position x="1404" y="435"/>
+        </graphics>
+      </place>
+      <place id="R-stop">
+        <name>
+          <text>RStop</text>
+        </name>
+        <graphics>
+          <position x="1333" y="525"/>
+        </graphics>
+      </place>
+      <place id="R-queue">
+        <name>
+          <text>RQueue</text>
+        </name>
+        <graphics>
+          <position x="1193" y="525"/>
+        </graphics>
+      </place>
+      <place id="R-left">
+        <name>
+          <text>RLeft</text>
+        </name>
+        <graphics>
+          <position x="1333" y="615"/>
+        </graphics>
+      </place>
+      <transition id="R-emit">
+        <name>
+          <text>REmit</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.5</timeDelay>
+          <delayMeanValue>0.5</delayMeanValue>
+          <standardDeviation>0.2</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1403" y="525"/>
+        </graphics>
+      </transition>
+      <transition id="R-toq">
+        <name>
+          <text>RToQueue</text>
+        </name>
+        <graphics>
+          <position x="1263" y="525"/>
+        </graphics>
+      </transition>
+      <transition id="R-leave">
+        <name>
+          <text>RLeave</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="1267" y="615"/>
+        </graphics>
+      </transition>
+      <arc id="R-a1" source="R-ready" target="R-emit">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="R-a5" source="R-stop" target="R-toq">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="R-a7" source="R-stop" target="R-leave">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="R-a9" source="R-queue" target="R-leave">
+        <inscription>
+          <text>30</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="R-a2" source="R-emit" target="R-ready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="R-a3" source="R-emit" target="R-total">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="R-a4" source="R-emit" target="R-stop">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="R-a6" source="R-toq" target="R-queue">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="R-a8" source="R-leave" target="R-left">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object2">
+      <name>
+        <text>Bus A</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="414" index="2" modelId="o_busA" name="Bus A" priority="1" width="674" x="434" y="83"/>
+      </toolspecific>
+      <referencePlace id="A-lq" ref="L-queue">
+        <name>
+          <text>LQueue</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="510" y="292"/>
+        </graphics>
+      </referencePlace>
+      <place id="A-rarr">
+        <name>
+          <text>RBusAArrived</text>
+        </name>
+        <graphics>
+          <position x="610" y="412"/>
+        </graphics>
+      </place>
+      <place id="A-rready">
+        <name>
+          <text>RBusAReady</text>
+        </name>
+        <graphics>
+          <position x="940" y="412"/>
+        </graphics>
+      </place>
+      <referencePlace id="A-rq" ref="R-queue">
+        <name>
+          <text>RQueue</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1040" y="292"/>
+        </graphics>
+      </referencePlace>
+      <place id="A-larr">
+        <name>
+          <text>LBusAArrived</text>
+        </name>
+        <graphics>
+          <position x="940" y="172"/>
+        </graphics>
+      </place>
+      <place id="A-lready">
+        <name>
+          <text>LBusAReady</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="610" y="172"/>
+        </graphics>
+      </place>
+      <place id="A-driven">
+        <name>
+          <text>BusADriven</text>
+        </name>
+        <graphics>
+          <position x="775" y="292"/>
+        </graphics>
+      </place>
+      <transition id="A-golr">
+        <name>
+          <text>LGoBusA</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="609" y="292"/>
+        </graphics>
+      </transition>
+      <transition id="A-runl">
+        <name>
+          <text>RBusAUnloading</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="775" y="412"/>
+        </graphics>
+      </transition>
+      <transition id="A-gorl">
+        <name>
+          <text>RGoBusA</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="941" y="293"/>
+        </graphics>
+      </transition>
+      <transition id="A-lunl">
+        <name>
+          <text>LBusAUnloading</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="775" y="172"/>
+        </graphics>
+      </transition>
+      <arc id="A-a1" source="A-lq" target="A-golr">
+        <inscription>
+          <text>20</text>
+        </inscription>
+      </arc>
+      <arc id="A-a2" source="A-lready" target="A-golr">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a5" source="A-rarr" target="A-runl">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a7" source="A-rready" target="A-gorl">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a8" source="A-rq" target="A-gorl">
+        <inscription>
+          <text>20</text>
+        </inscription>
+      </arc>
+      <arc id="A-a11" source="A-larr" target="A-lunl">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a3" source="A-golr" target="A-rarr">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a4" source="A-golr" target="A-driven">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a6" source="A-runl" target="A-rready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a9" source="A-gorl" target="A-larr">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a10" source="A-gorl" target="A-driven">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="A-a12" source="A-lunl" target="A-lready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object3">
+      <name>
+        <text>Bus B</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="432" index="3" modelId="o_busB" name="Bus B" priority="0" width="668" x="440" y="523"/>
+      </toolspecific>
+      <referencePlace id="B-lq" ref="L-queue">
+        <name>
+          <text>LQueue</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="510" y="743"/>
+        </graphics>
+      </referencePlace>
+      <place id="B-rarr">
+        <name>
+          <text>RBusBArrived</text>
+        </name>
+        <graphics>
+          <position x="610" y="623"/>
+        </graphics>
+      </place>
+      <place id="B-rready">
+        <name>
+          <text>RBusBReady</text>
+        </name>
+        <graphics>
+          <position x="940" y="623"/>
+        </graphics>
+      </place>
+      <referencePlace id="B-rq" ref="R-queue">
+        <name>
+          <text>RQueue</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1040" y="743"/>
+        </graphics>
+      </referencePlace>
+      <place id="B-larr">
+        <name>
+          <text>LBusBArrived</text>
+        </name>
+        <graphics>
+          <position x="940" y="863"/>
+        </graphics>
+      </place>
+      <place id="B-lready">
+        <name>
+          <text>LBusBReady</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="610" y="863"/>
+        </graphics>
+      </place>
+      <place id="B-driven">
+        <name>
+          <text>BusBDriven</text>
+        </name>
+        <graphics>
+          <position x="775" y="743"/>
+        </graphics>
+      </place>
+      <transition id="B-golr">
+        <name>
+          <text>LGoBusB</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>30.0</timeDelay>
+          <delayMeanValue>30.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="609" y="742"/>
+        </graphics>
+      </transition>
+      <transition id="B-runl">
+        <name>
+          <text>RBusBUnloading</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="775" y="623"/>
+        </graphics>
+      </transition>
+      <transition id="B-gorl">
+        <name>
+          <text>RGoBusB</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>30.0</timeDelay>
+          <delayMeanValue>30.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="939" y="743"/>
+        </graphics>
+      </transition>
+      <transition id="B-lunl">
+        <name>
+          <text>LBusBUnloading</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="775" y="863"/>
+        </graphics>
+      </transition>
+      <arc id="B-a1" source="B-lq" target="B-golr">
+        <inscription>
+          <text>20</text>
+        </inscription>
+      </arc>
+      <arc id="B-a2" source="B-lready" target="B-golr">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a5" source="B-rarr" target="B-runl">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a7" source="B-rready" target="B-gorl">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a8" source="B-rq" target="B-gorl">
+        <inscription>
+          <text>20</text>
+        </inscription>
+      </arc>
+      <arc id="B-a11" source="B-larr" target="B-lunl">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a3" source="B-golr" target="B-rarr">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a4" source="B-golr" target="B-driven">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a6" source="B-runl" target="B-rready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a9" source="B-gorl" target="B-larr">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a10" source="B-gorl" target="B-driven">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="B-a12" source="B-lunl" target="B-lready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks>
+        <link sourceElement="0" sourceElementId="A-lq" sourceObject="2" targetElement="3" targetElementId="L-queue" targetObject="0" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="A-rq" sourceObject="2" targetElement="3" targetElementId="R-queue" targetObject="1" type="placeFusion"/>
+        <link sourceElement="0" sourceElementId="B-lq" sourceObject="3" targetElement="3" targetElementId="L-queue" targetObject="0" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="B-rq" sourceObject="3" targetElement="3" targetElementId="R-queue" targetObject="1" type="placeFusion"/>
+      </petriObjectLinks>
+    </toolspecific>
+  </net>
+</pnml>
